@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Divyasri S | Aspiring Python Full Stack Developer
+    </title>
+    <meta name="description" content="Portfolio of Divyasri S, a Computer Science Engineering student aspiring to become a Python Full Stack Developer.">
+    <style>
+      :root {
+        --navy:#0a1f44;
+        --blue:#3b82f6;
+        --light:#dbeafe;
+        --bg:#fff;
+        --bg2:#f1f6fd;
+        --card:#fff;
+        --text:#14213d;
+        --muted:#5b6b85;
+        --border:#dbe4f3
+      }
+      [data-theme=dark] {
+        --bg:#081530;
+        --bg2:#0c1d40;
+        --card:#11264d;
+        --text:#e8eefb;
+        --muted:#9fb1d1;
+        --border:#1f3763;
+        --light:#1d3a73
+      }
+      * {
+        box-sizing:border-box;
+        margin:0
+      }
+      html {
+        scroll-behavior:smooth;
+        scroll-padding-top:70px
+      }
+      body {
+        font-family:"Segoe UI",system-ui,sans-serif;
+        background:var(--bg);
+        color:var(--text);
+        line-height:1.6
+      }
+      a {
+        color:inherit;
+        text-decoration:none
+      }
+      ul {
+        list-style:none;
+        padding:0
+      }
+      .wrap {
+        width:min(1080px,92%);
+        margin:auto
+      }
+      nav {
+        position:sticky;
+        top:0;
+        z-index:9;
+        background:var(--navy);
+        color:#fff
+      }
+      nav .wrap {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        padding:12px 0;
+        flex-wrap:wrap
+      }
+      nav b {
+        font-size:1.25rem
+      }
+      nav ul {
+        display:flex;
+        gap:16px;
+        flex-wrap:wrap;
+        font-size:.9rem;
+        align-items:center
+      }
+      nav a:hover {
+        color:#93c5fd
+      }
+      .btn {
+        display:inline-block;
+        padding:9px 20px;
+        border-radius:99px;
+        background:var(--blue);
+        color:#fff;
+        font-weight:600;
+        border:2px solid var(--blue);
+        cursor:pointer;
+        font:inherit;
+        font-weight:600
+      }
+      .btn.o {
+        background:transparent;
+        color:var(--blue)
+      }
+      .btn.w {
+        background:transparent;
+        border-color:#fff;
+        color:#fff
+      }
+      .btn.off {
+        opacity:.45;
+        cursor:not-allowed
+      }
+      #theme {
+        background:none;
+        border:1px solid #93c5fd;
+        color:#fff;
+        border-radius:99px;
+        padding:4px 12px;
+        cursor:pointer
+      }
+      header {
+        background:linear-gradient(135deg,var(--navy),#14397a);
+        color:#fff;
+        padding:70px 0
+      }
+      header .wrap {
+        display:grid;
+        grid-template-columns:1.3fr 1fr;
+        gap:30px;
+        align-items:center
+      }
+      h1 {
+        font-size:3rem;
+        line-height:1.1
+      }
+      .role {
+        color:#bfdbfe;
+        font-size:1.3rem;
+        font-weight:600
+      }
+      header p {
+        margin:10px 0;
+        color:#e2e8f0
+      }
+      .row {
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+        margin-top:16px
+      }
+      .photo {
+        width:260px;
+        height:260px;
+        border-radius:50%;
+        object-fit:cover;
+        border:6px solid rgba(147,197,253,.5);
+        justify-self:center;
+        background:var(--light)
+      }
+      section {
+        padding:64px 0
+      }
+      section:nth-of-type(even) {
+        background:var(--bg2)
+      }
+      h2 {
+        text-align:center;
+        font-size:1.9rem;
+        margin-bottom:30px
+      }
+      h2:after {
+        content:"";
+        display:block;
+        width:50px;
+        height:4px;
+        background:var(--blue);
+        margin:8px auto 0;
+        border-radius:4px
+      }
+      .grid {
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+        gap:20px
+      }
+      .card {
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:16px;
+        padding:20px;
+        box-shadow:0 6px 20px rgba(10,31,68,.08);
+        transition:transform .2s
+      }
+      .card:hover {
+        transform:translateY(-4px)
+      }
+      .card h3 {
+        font-size:1.05rem;
+        margin-bottom:4px
+      }
+      .muted {
+        color:var(--muted)
+      }
+      small {
+        color:var(--muted);
+        display:block
+      }
+      .chips {
+        display:flex;
+        flex-wrap:wrap;
+        gap:6px;
+        margin:8px 0
+      }
+      .chips span {
+        background:var(--light);
+        color:var(--blue);
+        padding:2px 10px;
+        border-radius:99px;
+        font-size:.8rem;
+        font-weight:600
+      }
+      .proj img {
+        width:100%;
+        border-radius:10px;
+        margin-bottom:10px;
+        border:1px solid var(--border)
+      }
+      .about {
+        display:grid;
+        grid-template-columns:230px 1fr;
+        gap:30px;
+        align-items:center
+      }
+      .about img {
+        width:100%;
+        aspect-ratio:1;
+        object-fit:cover;
+        border-radius:20px
+      }
+      form {
+        display:grid;
+        gap:12px
+      }
+      input,textarea {
+        width:100%;
+        padding:10px 12px;
+        border-radius:10px;
+        border:1px solid var(--border);
+        background:var(--bg);
+        color:var(--text);
+        font:inherit
+      }
+      .two {
+        display:grid;
+        grid-template-columns:1fr 1.2fr;
+        gap:24px
+      }
+      footer {
+        background:var(--navy);
+        color:#cbd5e1;
+        text-align:center;
+        padding:28px 0;
+        font-size:.9rem
+      }
+      footer a {
+        margin:0 8px
+      }
+      @media(max-width:760px) {
+        header .wrap,.about,.two {
+          grid-template-columns:1fr
+        }
+        header {
+          text-align:center
+        }
+        header .row {
+          justify-content:center
+        }
+        h1 {
+          font-size:2.3rem
+        }
+        .about img {
+          max-width:220px;
+          margin:auto
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <b>
+          Divyasri.
+        </b>
+        <ul>
+          <li>
+            <a href="#about">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#education">
+              Education
+            </a>
+          </li>
+          <li>
+            <a href="#skills">
+              Skills
+            </a>
+          </li>
+          <li>
+            <a href="#projects">
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="#experience">
+              Experience
+            </a>
+          </li>
+          <li>
+            <a href="#certs">
+              Certifications
+            </a>
+          </li>
+          <li>
+            <a href="#interests">
+              Interests
+            </a>
+          </li>
+          <li>
+            <a href="#contact">
+              Contact
+            </a>
+          </li>
+          <li>
+            <a class="btn" href="resume.pdf" download>
+              Download Resume
+            </a>
+          </li>
+          <li>
+            <button id="theme" aria-label="Toggle theme">
+              Theme
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <header id="home">
+      <div class="wrap">
+        <div>
+          <p>
+            Hello, I'm
+          </p>
+          <h1>
+            Divyasri S
+          </h1>
+          <div class="role">
+            Aspiring Python Full Stack Developer
+          </div>
+          <p>
+            Computer Science and Engineering student who enjoys building practical web applications with Python, Django and JavaScript.
+          </p>
+          <div class="row">
+            <a class="btn" href="#projects">
+              View My Projects
+            </a>
+            <a class="btn w" href="#contact">
+              Contact Me
+            </a>
+          </div>
+          <div class="row">
+            <a class="btn w" href="https://www.linkedin.com/in/divyasri1625" target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+            <a class="btn w" href="https://github.com/Divyasri2005475" target="_blank" rel="noopener">
+              GitHub
+            </a>
+            <a class="btn w" href="mailto:d72441555@gmail.com">
+              Email
+            </a>
+          </div>
+        </div>
+        <img class="photo" src="images/profile.jpg" alt="Profile photo of Divyasri S" onerror="this.style.visibility='hidden'">
+      </div>
+    </header>
+    <section id="about">
+      <div class="wrap">
+        <h2>
+          About Me
+        </h2>
+        <div class="about">
+          <img src="images/profile.jpg" alt="Divyasri S" onerror="this.style.visibility='hidden'">
+          <div>
+            <p>
+              I am a Computer Science Engineering student passionate about software development and building practical applications. I have knowledge of Python, Java, HTML, CSS and JavaScript. I have completed Java Full Stack Development training and continuously improve my programming and problem-solving skills through practical projects.
+            </p>
+            <div class="grid" style="margin-top:18px">
+              <div class="card">
+                <small>
+                  Education
+                </small>
+                <b>
+                  Computer Science Engineering
+                </b>
+              </div>
+              <div class="card">
+                <small>
+                  Career Goal
+                </small>
+                <b>
+                  Python Full Stack Developer
+                </b>
+              </div>
+              <div class="card">
+                <small>
+                  Primary Interest
+                </small>
+                <b>
+                  Web Development
+                </b>
+              </div>
+              <div class="card">
+                <small>
+                  Learning Focus
+                </small>
+                <b>
+                  Python, React and Database Management
+                </b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="education">
+      <div class="wrap">
+        <h2>
+          Education
+        </h2>
+        <div class="grid">
+          <div class="card">
+            <h3>
+              B.E. Computer Science
+              &
+              Engineering
+            </h3>
+            <p>
+              Global Institute of Engineering
+              &
+              Technology
+            </p>
+            <small>
+              2023 – 2027 · CGPA: 8.3
+            </small>
+          </div>
+          <div class="card">
+            <h3>
+              Class 12
+            </h3>
+            <p>
+              Government Girls Higher Secondary School
+            </p>
+            <small>
+              2023 · 71%
+            </small>
+          </div>
+          <div class="card">
+            <h3>
+              Class 10
+            </h3>
+            <p>
+              Government Girls Higher Secondary School
+            </p>
+            <small>
+              2021 · 65%
+            </small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="wrap">
+        <h2>
+          Technical Skills
+        </h2>
+        <div class="grid" id="skillGrid">
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="wrap">
+        <h2>
+          Projects
+        </h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+          <article class="card proj">
+            <img src="images/travelease.jpg" alt="TravelEase home page screenshot" onerror="this.style.display='none'">
+            <h3>
+              TravelEase – Travel Booking Management System
+            </h3>
+            <p class="muted">
+              Web app for exploring travel destinations and managing bookings, with user registration and login, destination details, and full add/view/edit/delete for bookings with search and status filter. Django is connected to a MySQL database.
+            </p>
+            <div class="chips">
+              <span>
+                Python
+              </span>
+              <span>
+                Django
+              </span>
+              <span>
+                MySQL
+              </span>
+              <span>
+                HTML
+              </span>
+              <span>
+                CSS
+              </span>
+              <span>
+                Bootstrap 5
+              </span>
+              <span>
+                JavaScript
+              </span>
+            </div>
+            <div class="row">
+              <a class="btn o" href="https://github.com/Divyasri2005475/TravelEases" target="_blank" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </article>
+          <article class="card proj">
+            <img src="images/employee-db.jpg" alt="Employee Database System dashboard screenshot" onerror="this.style.display='none'">
+            <h3>
+              Employee Database Management System
+            </h3>
+            <p class="muted">
+              Internship project: a web interface for HR tasks with login, dashboard, employee records (add, search, department filter), attendance, payroll, reports and department management.
+            </p>
+            <div class="chips">
+              <span>
+                HTML
+              </span>
+              <span>
+                CSS
+              </span>
+              <span>
+                JavaScript
+              </span>
+            </div>
+            <div class="row">
+              <button class="btn o off" disabled title="GitHub link not added">
+                GitHub (coming soon)
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="wrap">
+        <h2>
+          Experience and Training
+        </h2>
+        <div class="grid">
+          <div class="card">
+            <h3>
+              Software Development Intern
+            </h3>
+            <p>
+              Astrawin India Pvt. Ltd., Chennai
+            </p>
+            <small>
+              December 2025 – January 2026
+            </small>
+            <p class="muted">
+              MySQL database integration, Windsurf and VS Code with AI-assisted tools, and software development processes.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              Full Stack Web Development Intern
+            </h3>
+            <p>
+              Strydo Technologies Pvt. Ltd.
+            </p>
+            <small>
+              June – July 2025 (1 month)
+            </small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="certs">
+      <div class="wrap">
+        <h2>
+          Certifications and Training
+        </h2>
+        <div class="grid" id="certGrid">
+        </div>
+      </div>
+    </section>
+    <section id="interests">
+      <div class="wrap">
+        <h2>
+          Interests
+        </h2>
+        <div class="chips" style="justify-content:center;font-size:1.05rem" id="intr">
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <h2>
+          Contact Me
+        </h2>
+        <div class="two">
+          <div class="card">
+            <p>
+              <small>
+                Email
+              </small>
+              <a href="mailto:d72441555@gmail.com">
+                d72441555@gmail.com
+              </a>
+            </p>
+            <br>
+            <p>
+              <small>
+                LinkedIn
+              </small>
+              <a href="https://www.linkedin.com/in/divyasri1625" target="_blank" rel="noopener">
+                linkedin.com/in/divyasri1625
+              </a>
+            </p>
+            <br>
+            <p>
+              <small>
+                GitHub
+              </small>
+              <a href="https://github.com/Divyasri2005475" target="_blank" rel="noopener">
+                github.com/Divyasri2005475
+              </a>
+            </p>
+            <br>
+            <p>
+              <small>
+                Location
+              </small>
+              Vellore, India
+            </p>
+          </div>
+          <form class="card" id="f">
+            <input id="n" placeholder="Name" required>
+            <input id="e" type="email" placeholder="Email" required>
+            <input id="s" placeholder="Subject" required>
+            <textarea id="m" rows="5" placeholder="Message" required>
+            </textarea>
+            <button class="btn" type="submit">
+              Send
+            </button>
+            <small>
+              Sending opens your email app with the message ready to send.
+            </small>
+          </form>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <b>
+        Divyasri S
+      </b>
+      <p>
+        <a href="#about">
+          About
+        </a>
+        <a href="#projects">
+          Projects
+        </a>
+        <a href="#contact">
+          Contact
+        </a>
+        <a href="https://www.linkedin.com/in/divyasri1625">
+          LinkedIn
+        </a>
+        <a href="https://github.com/Divyasri2005475">
+          GitHub
+        </a>
+        <a href="mailto:d72441555@gmail.com">
+          Email
+        </a>
+      </p>
+      <p>
+        ©
+        <span id="y">
+        </span>
+        Divyasri S. All rights reserved.
+      </p>
+    </footer>
+    <script>
+      const skills={"Programming":["Python","Java","JavaScript"],"Frontend":["HTML5","CSS3","JavaScript","Bootstrap","React.js (Learning)"],"Backend & Database":["Django","MySQL","MariaDB","MongoDB"],"Tools":["Git","GitHub","VS Code","Windsurf","Power BI"]};
+      const certs=[["Oracle Cloud Infrastructure 2025 – AI Foundations Associate","Oracle University"],["Data Analyst Training – Power BI Dashboard","Infosys Springboard"],["Web Development (HTML, CSS, JavaScript)","L&T"],["UI/UX Design","Government of Tamil Nadu, Naan Mudhalvan Scheme"],["Full Stack Web Development Internship","Strydo Technologies Pvt. Ltd."],["Internship Certificate","Astrawin India Pvt. Ltd."],["Internship Certificate","TopTech Developers"]];
+      const interests=["Web Development","Full Stack Development","Problem Solving","Learning New Technologies","UI/UX Design","Building Real-World Projects"];
+      const chips=a=>a.map(x=>`<span>${x}</span>`).join("");
+      skillGrid.innerHTML=Object.entries(skills).map(([k,v])=>`<div class="card"><h3>${k}</h3><div class="chips">${chips(v)}</div></div>`).join("");
+      certGrid.innerHTML=certs.map(([n,o])=>`<div class="card"><h3>${n}</h3><p class="muted">${o}</p></div>`).join("");
+      intr.innerHTML=chips(interests);y.textContent=new Date().getFullYear();
+      const r=document.documentElement;try{r.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){}
+      theme.onclick=()=>{const t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
+      f.onsubmit=ev=>{ev.preventDefault();location.href=`mailto:d72441555@gmail.com?subject=${encodeURIComponent(s.value)}&body=${encodeURIComponent(m.value+"\n\nFrom: "+n.value+" ("+e.value+")")}`};
+    </script>
+  </body>
+</html>
